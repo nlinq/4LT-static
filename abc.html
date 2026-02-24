@@ -1,0 +1,228 @@
+<div class="container">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h2>Create NOTAM</h2>
+        <div>
+          <button type="button" class="btn btn-secondary me-2">Save NOTAM</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+  @if (notam$ | async; as notam) {
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <!-- Facility Section -->
+        <div class="accordion mb-3">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="facilityHeading">
+            <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-facility" (click)="toggleAccordion($event, 'facility')">
+                Facility <span *ngIf="form.get('facilityType').value && form.get('location').value">
+                    {{ form.get('selectedClass').value }}, {{ form.get('location').value }}
+                  </span>
+            </button>
+            </h2>
+            <div id="collapse-facility" class="accordion-collapse collapse show" aria-labelledby="facilityHeading">
+                <div class="accordion-body">
+                    <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <!-- <app-dyna-control [form]="createNotamForm" [model]="classModel"></app-dyna-control> -->
+                        <label for="class" class="form-label fw-bold">Facility Type</label>
+                        <select class="form-select" id="class" formControlName="selectedClass" placeholder="Select Facility">
+                            <option value="" selected disabled>Select an option</option>
+                            @for(cls of classes$ | async; track cls.value) {
+                                <option [value]="cls.value">{{ cls.name }}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3 col-md-4">
+                        <label for="location" class="form-label fw-bold">Location</label>
+                        <select class="form-select" formControlName="location" id="location">
+                            <!-- TODO: replace typeahead component here -->
+                            <option value="JFK">JFK</option>
+                            <option value="ORD">ORD</option>
+                        </select>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+        <!-- Options Section -->
+        <div class="accordion mb-3">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="optionsHeading">
+                <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-options" (click)="toggleAccordion($event, 'options')">
+                    Options
+                </button>
+                </h2>
+                <div id="collapse-options" class="accordion-collapse collapse show" aria-labelledby="optionsHeading">
+                    <div class="accordion-body">
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label for="keyword" class="form-label fw-bold">Select Keyword</label>
+                                <select class="form-select" formControlName="keyword" id="keyword">
+                                    <option value="keyword1">Keyword 1</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 col-md-4">
+                                <label for="designator" class="form-label fw-bold">Select Designators</label>
+                                <select class="form-select" formControlName="designator" id="designator">
+                                <option value="designator1">Designator 1</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 col-md-4">
+                                <label for="scenario" class="form-label fw-bold">Select Scenario</label>
+                                <select class="form-select" formControlName="scenario" id="scenario">
+                                    <option value="scenario1">Scenario 1</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Section -->
+        <div class="accordion mb-3">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="locationHeading">
+            <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-location" (click)="toggleAccordion($event, 'location')">
+                Location
+            </button>
+            </h2>
+            <div id="collapse-location" class="accordion-collapse collapse show" aria-labelledby="locationHeading">
+            <div class="accordion-body">
+                <div class="row">
+                <div class="mb-3 col-md-4">
+                    <label for="between" class="form-label fw-bold">Between</label>
+                    <select class="form-select" formControlName="between" id="between">
+                        <option value="value1">Value 1</option>
+                    </select>
+                </div>
+                <div class="mb-3 col-md-4">
+                    <label for="and" class="form-label fw-bold">And</label>
+                    <select class="form-select" formControlName="and" id="and">
+                        <option value="value2">Value 2</option>
+                    </select>
+                </div>
+                <div class="mb-3 col-md-4">
+                    <label for="for" class="form-label fw-bold">For</label>
+                    <select class="form-select" formControlName="for" id="for">
+                        <option value="value3">Value 3</option>
+                    </select>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+        
+        <!-- NOTAM Condition Section -->
+        <div class="accordion mb-3">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="notamConditionHeading">
+            <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-notam-condition" (click)="toggleAccordion($event, 'notamCondition')">
+                NOTAM Condition
+            </button>
+            </h2>
+            <div id="collapse-notam-condition" class="accordion-collapse collapse show" aria-labelledby="notamConditionHeading">
+            <div class="accordion-body">
+                <div class="row">
+                <div class="mb-3 col-md-4">
+                    <label for="condition1" class="form-label fw-bold">Condition 1</label>
+                    <select class="form-select" formControlName="condition1" id="condition1">
+                        <option value="value1">Value 1</option>
+                    </select>
+                </div>
+                <div class="mb-3 col-md-4">
+                    <label for="condition2" class="form-label fw-bold">Condition 2</label>
+                    <select class="form-select" formControlName="condition2" id="condition2">
+                        <option value="value2">Value 2</option>
+                    </select>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Period of Validity Section -->
+        <div class="accordion mb-3">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="periodOfValidityHeading">
+                <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-period-of-validity" (click)="toggleAccordion($event, 'periodOfValidity')">
+                    Period of Validity
+                </button>
+                </h2>
+                <div id="collapse-period-of-validity" class="accordion-collapse collapse show" aria-labelledby="periodOfValidityHeading">
+                <div class="accordion-body">
+                    <div class="row">
+                    <div class="mb-3 col-md-3">
+                        <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="startUponActivation">
+                        <label class="form-check-label fw-bold" for="startUponActivation">
+                            Start Upon Activation
+                        </label>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-md-3">
+                        <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="perm">
+                        <label class="form-check-label fw-bold" for="perm">
+                            PERM
+                        </label>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="row">
+                    <div class="mb-3 col-md-3">
+                        <label for="start-date" class="form-label fw-bold">Start Date (UTC)</label>
+                        <input type="date" class="form-control" id="start-date" formControlName="startDate"/>
+                    </div>
+                    <div class="mb-3 col-md-3">
+                        <label for="start-time" class="form-label fw-bold">Start Time</label>
+                        <input type="time" class="form-control" id="start-time" formControlName="startTime"/>
+                    </div>
+                    <div class="mb-3 col-md-3">
+                        <label for="start-timezone" class="form-label fw-bold">Local Time</label>
+                        <input type="time" class="form-control" id="start-local-time" formControlName="startLocalTime"/>
+                    </div>
+                    </div>
+                    <div class="row">
+                    <div class="mb-3 col-md-3">
+                        <label for="end-date" class="form-label fw-bold">End Date (UTC)</label>
+                        <input type="date" class="form-control" id="end-date" formControlName="endDate"/>
+                    </div>
+                    <div class="mb-3 col-md-3">
+                        <label for="end-time" class="form-label fw-bold">End Time</label>
+                        <input type="time" class="form-control" id="end-time" formControlName="endTime"/>
+                    </div>
+                    <div class="mb-3 col-md-3">
+                        <label for="end-local-time" class="form-label fw-bold">Local Time</label>
+                        <input type="time" class="form-control" id="end-local-time" formControlName="endLocalTime"/>
+                    </div>
+                    </div>
+                    <div class="row">
+                    <div class="mb-3 col-md-3">
+                        <button type="button" class="btn btn-secondary" (click)="resetValidity()">Reset Validity</button>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="relevantTime">
+                        <label class="form-check-label fw-bold" for="relevantTime">
+                            Check here if NOTAM is relevant only during specific time within the overall period of validity
+                        </label>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+    </form>
+  }
+</div>

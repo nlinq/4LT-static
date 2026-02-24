@@ -1,0 +1,137 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h2>Create Notam</h2>
+</div>
+@if (notam$ | async; as notam) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="accordion mb-3">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="facilityHeading">
+                <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-facility" (click)="toggleAccordion($event, 'facility')">
+                  Facility
+                </button>
+              </h2>
+              <!-- Collapsible Content -->
+              <div id="collapse-facility" class="accordion-collapse collapse" [ngClass]="{'show': toggleAccordionFor['facility']}" aria-labelledby="facilityHeading">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                          <label for="facility-type" class="form-label fw-bold">Facility Type</label>
+                          <select class="form-select" formControlName="facilityType" id="facility-type">
+                            <!-- Add options here -->
+                            <option value="Airport">Airport</option>
+                            <!-- Add more options as needed -->
+                          </select>
+                        </div>
+                        <div class="mb-3 col-md-4">
+                          <label for="location" class="form-label fw-bold">Location</label>
+                          <select class="form-select" formControlName="location" id="location">
+                            <!-- Add options here -->
+                            <option value="JFK">JFK</option>
+                            <!-- Add more options as needed -->
+                          </select>
+                        </div>
+                      </div>                        </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+        </div>
+        <div class="accordion mb-3">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="timePeriodHeading">
+                <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-time-period" (click)="toggleAccordion($event, 'timeperiod')">
+                  Time period
+                </button>
+              </h2>
+              <!-- Collapsible Content -->
+              <div id="collapse-time-period" class="accordion-collapse collapse" [ngClass]="{'show': toggleAccordionFor['timeperiod']}" aria-labelledby="timePeriodHeading">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="mb-3 col-3">
+                            <label for="start-date" class="form-label fw-bold">Start date</label>
+                            <input type="date" class="form-control" id="start-date"/>
+                        </div>
+                        <div class="mb-3 col-3">
+                            <label for="start-time" class="form-label fw-bold">Start time</label>
+                            <select class="form-select" id="start-time">
+                                <option value="todo">ToDO</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 col-3">
+                            <label for="start-timezone" class="form-label fw-bold">Timezone</label>
+                            <select class="form-select" id="start-timezone">
+                                <option value="todo">ToDO</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-3">
+                            <label for="end-date" class="form-label fw-bold">End date</label>
+                            <input type="date" class="form-control" id="start-date"/>
+                        </div>
+                        <div class="mb-3 col-3">
+                            <label for="end-time" class="form-label fw-bold">End time</label>
+                            <select class="form-select" id="end-time">
+                                <option value="todo">ToDO</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 col-3">
+                            <label for="end-timezone" class="form-label fw-bold">Timezone</label>
+                            <select class="form-select" id="end-timezone">
+                                <option value="todo">ToDO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+        </div>
+        <div class="accordion mb-3">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="notamOptionsHeading">
+                <button class="accordion-button" type="button" aria-expanded="true" aria-controls="collapse-notam-options" (click)="toggleAccordion($event, 'notamOption')">
+                  NOTAM Options
+                </button>
+              </h2>
+              <!-- Collapsible Content -->
+              <div id="collapse-notam-options" class="accordion-collapse collapse" [ngClass]="{'show': toggleAccordionFor['notamOption']}" aria-labelledby="notamOptionsHeading">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="mb-3 col-3">
+                           <!-- <app-dyna-control [form]="createNotamForm" [model]="classModel"></app-dyna-control> -->
+                            <label for="class" class="form-label fw-bold">Class</label>
+                            <select class="form-select" id="class" formControlName="selectedClass" placeholder="Select class">
+                                <option value="" selected disabled>Select an option</option>
+                                @for(cls of classes$ | async; track cls.value) {
+                                    <option [value]="cls.value">{{ cls.name }}</option>
+                                }
+                            </select>
+                        </div>
+                        @if(toggleAirportKeywordFields) {
+                            <div class="mb-3 col-3">
+                                <label for="airport-typeahead" class="form-label fw-bold">Airport</label>
+                                <input type="text" class="form-control" placeholder="Start typing..." id="airport-typeahead"/>
+                            </div>
+                            <div class="mb-3 col-3">
+                                <label for="keywords-typeahead" class="form-label fw-bold">Keywords</label>
+                                <input type="text" class="form-control" placeholder="Start typing..." id="keywords-typeahead"/>
+                            </div>
+                        }
+                        
+                        <div class="mb-3 col-3">
+                            <label for="operating-status" class="form-label fw-bold">Operating Status</label>
+                            <select class="form-select" id="operating-status">
+                               <!-- TODO: Placed options for display purpose. Need to bind with relevant data. -->
+                                <option value="" selected disabled>Select an option</option>
+                                @for(cls of classes$ | async; track cls.value) {
+                                    <option [value]="cls.value">{{ cls.name }}</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+        </div>
+</form>
+}
